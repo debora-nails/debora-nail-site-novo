@@ -1771,3 +1771,11 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
     word-break: normal;
   }
 }
+
+
+/* ÚLTIMO AJUSTE — sobe só mais um pouco a frase no celular. */
+@media (max-width: 650px) {
+  .hero-festive-copy > p {
+    transform: translateY(-22px);
+  }
+}
