@@ -1361,3 +1361,38 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
   .hero-collage::after{right:-5%;}
 }
 
+
+
+/* AJUSTE FINO — DECORAÇÃO NAS LATERAIS DAS FOTOS (CELULAR)
+   Mantém as imagens, textos, botões e estrutura existentes. */
+@media (max-width: 650px) {
+  .hero::before {
+    height: 78px;
+    background-size: auto 100%;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+
+  .hero-collage {
+    position: relative;
+    overflow: visible;
+  }
+
+  .hero-collage::before,
+  .hero-collage::after {
+    top: 18%;
+    bottom: 0;
+    width: 22%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+  }
+
+  .hero-collage::before {
+    left: -15%;
+  }
+
+  .hero-collage::after {
+    right: -15%;
+  }
+}
