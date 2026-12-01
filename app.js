@@ -3972,45 +3972,59 @@ function abrirAvisosNovidades() {
   `);
 }
 
+// Disponibiliza as ações da Área VIP para os atalhos públicos.
+window.abrirMeusAgendamentos = abrirMeusAgendamentos;
+window.carregarAvisosPublicos = carregarAvisosPublicos;
+window.abrirAvisosNovidades = abrirAvisosNovidades;
+
 function configurarMeusAgendamentosEAvisos() {
-  const substituirTexto = () => {
-    // Corrige somente os textos do cartão, sem alterar o restante do layout.
-    document.querySelectorAll("h1,h2,h3,h4,h5,h6,p,span,strong,small,div,a,button").forEach(el => {
-      const texto = (el.textContent || "").replace(/\s+/g, " ").trim();
-      if (/^meus atendimentos$/i.test(texto)) {
-        el.textContent = "MEUS AGENDAMENTOS";
-      } else if (/^veja seu histórico de atendimentos\.?$/i.test(texto)) {
-        el.textContent = "Veja seus horários agendados e seu histórico.";
-      }
-    });
-  };
+  // Os cartões são identificados pela posição fixa no HTML:
+  // 1º Agendar, 2º Meus atendimentos, 3º Vantagens, 4º Avisos.
+  // Assim, o clique funciona em qualquer parte do cartão, inclusive no ícone.
+  const cartoes = document.querySelectorAll(".shortcuts article");
+  const cartaoMeusAtendimentos = cartoes[1];
+  const cartaoAvisosNovidades = cartoes[3];
 
-  substituirTexto();
-  [300, 800, 1500, 3000].forEach(ms => setTimeout(substituirTexto, ms));
+  // Ajusta apenas os textos dos dois cartões, sem alterar sua estrutura.
+  if (cartaoMeusAtendimentos) {
+    const titulo = cartaoMeusAtendimentos.querySelector("h3");
+    const descricao = cartaoMeusAtendimentos.querySelector("p");
+    if (titulo) titulo.innerHTML = "MEUS<br>AGENDAMENTOS";
+    if (descricao) descricao.innerHTML = "Veja seus horários agendados<br>e seu histórico.";
+    cartaoMeusAtendimentos.setAttribute("role", "button");
+    cartaoMeusAtendimentos.setAttribute("tabindex", "0");
+    cartaoMeusAtendimentos.setAttribute("aria-label", "Meus atendimentos e histórico");
+    cartaoMeusAtendimentos.style.cursor = "pointer";
 
-  document.addEventListener("click", event => {
-    const alvo = event.target.closest("article,button,a,div,section");
-    if (!alvo) return;
-    const texto = (alvo.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
-
-    if (texto.includes("meus agendamentos") || texto.includes("meus atendimentos")) {
+    const abrirHistorico = event => {
       event.preventDefault();
-      event.stopImmediatePropagation();
+      event.stopPropagation();
       abrirMeusAgendamentos();
-      return;
-    }
+    };
+    cartaoMeusAtendimentos.addEventListener("click", abrirHistorico);
+    cartaoMeusAtendimentos.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") abrirHistorico(event);
+    });
+  }
 
-    // O botão dentro da Área da Débora deve abrir o EDITOR administrativo.
-    // Somente os cartões/links públicos de "Avisos e Novidades" abrem a visualização.
-    if (texto.includes("avisos e novidades")) {
-      const botaoAdminAvisos = event.target.closest("[data-admin-aba='avisos']");
-      if (botaoAdminAvisos) return;
+  if (cartaoAvisosNovidades) {
+    cartaoAvisosNovidades.setAttribute("role", "button");
+    cartaoAvisosNovidades.setAttribute("tabindex", "0");
+    cartaoAvisosNovidades.setAttribute("aria-label", "Avisos e novidades");
+    cartaoAvisosNovidades.style.cursor = "pointer";
 
+    const abrirAvisos = async event => {
       event.preventDefault();
-      event.stopImmediatePropagation();
+      event.stopPropagation();
+      // Busca os avisos atualizados antes de abrir a janela.
+      await carregarAvisosPublicos();
       abrirAvisosNovidades();
-    }
-  }, true);
+    };
+    cartaoAvisosNovidades.addEventListener("click", abrirAvisos);
+    cartaoAvisosNovidades.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") abrirAvisos(event);
+    });
+  }
 }
 
 /* ===== CORREÇÕES FINAIS DA ÁREA VIP ===== */
