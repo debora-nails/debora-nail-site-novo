@@ -1806,3 +1806,75 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
     left: 15px;
   }
 }
+
+
+/* Cartão fidelidade: restaura a apresentação visual sem alterar funcionalidades. */
+.loyalty-card {
+  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 22px 20px;
+  border: 1px solid #ecd9d8;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff 0%, #fff4ef 100%);
+  box-shadow: 0 4px 14px #8d596010;
+  text-align: center;
+  color: #382824;
+}
+
+.loyalty-card .loyalty-heart {
+  display: block;
+  color: #d75b79;
+  font-size: 30px;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.loyalty-card h3 {
+  margin: 0 0 16px;
+  font: 700 clamp(19px, 3vw, 25px)/1.25 Arial, sans-serif;
+  letter-spacing: .02em;
+}
+
+.loyalty-card .loyalty-points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  max-width: 420px;
+  margin: 0 auto 17px;
+}
+
+.loyalty-card .loyalty-point {
+  display: block;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  box-sizing: border-box;
+  border: 2px solid #d75b79;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.loyalty-card p {
+  max-width: 620px;
+  margin: 0 auto;
+  font: 16px/1.5 Arial, sans-serif;
+  color: #493833;
+}
+
+@media (max-width: 650px) {
+  .loyalty-card {
+    grid-column: 1 / -1;
+    padding: 20px 14px;
+  }
+  .loyalty-card .loyalty-points {
+    gap: 7px;
+  }
+  .loyalty-card .loyalty-point {
+    flex-basis: 29px;
+    width: 29px;
+    height: 29px;
+  }
+}
