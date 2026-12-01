@@ -1,112 +1,96 @@
-.service-body strong {
-    font-size: 17px;
-  }
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Allura&display=swap');
 
-  .service-body button {
-    width: 100%;
-    padding: 9px 8px;
-    font-size: 12px;
-  }
-
-  /* Galeria: imagens equilibradas em duas colunas */
-  .gallery-grid {
-    width: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-  }
-
-  .gallery-grid figure {
-    min-width: 0;
-  }
-
-  .gallery-grid img {
-    display: block;
-    width: 100%;
-    height: 165px;
-    object-fit: cover;
-  }
-
-  .gallery-grid figcaption {
-    font-size: 11px;
-    padding: 8px 5px;
-  }
-
-  /* Contato e rodapé sem ultrapassar a tela */
-  .contact-grid {
-    width: 100%;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 11px;
-  }
-
-  .contact-grid > div {
-    padding: 18px;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .contact-actions {
-    width: 100%;
-    align-items: stretch;
-    gap: 10px;
-  }
-
-  .contact-actions a {
-    max-width: 100%;
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-
-  footer {
-    width: 100%;
-    padding: 24px 14px;
-    text-align: center;
-    gap: 12px;
-  }
-
-  /* Conteúdo administrativo não deve alargar a página inteira */
-  #areaDebora,
-  #areaDebora .admin-container,
-  #adminConteudo {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-  }
-
-  #areaDebora {
-    overflow-x: clip;
-  }
-
-  #areaDebora img,
-  #areaDebora table {
-    max-width: 100%;
-  }
+:root{
+  --pink:#d63f69;
+  --pink2:#ef7190;
+  --rose:#fff0f2;
+  --cream:#fffaf7;
+  --ink:#2c2022;
+  --muted:#75666a;
+  --line:#ecd9dc;
 }
 
-/* Telas muito estreitas */
-@media (max-width: 380px) {
-  .logo {
-    min-width: 0;
-    font-size: 24px;
-  }
-
-  .hero-collage img {
-    height: 158px !important;
-  }
-
-  .services-grid {
-    gap: 8px;
-  }
-
-  .service-card > img {
-    height: 125px;
-  }
-
-  .service-body {
-    padding: 9px;
-  }
-
-  .shortcuts article {
-    min-height: 190px;
-  }
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:"DM Sans",sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.5;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+button,
+input,
+select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.site-header{
+  height:82px;
+  background:#fffaf8;
+  display:flex;
+  align-items:center;
+  padding:0 4vw;
+  gap:30px;
+  border-bottom:1px solid #f0dedf;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.logo{
+  position:relative;
+  color:#b86a75;
+  min-width:245px;
+  font-family:"Playfair Display",serif;
+  font-size:39px;
+  line-height:.8;
+}
+
+.logo span{
+  display:block;
+}
+
+.logo small{
+  display:block;
+  font:600 10px "DM Sans",sans-serif;
+  letter-spacing:5px;
+  text-align:center;
+  margin-top:10px;
+  color:#9d6b73;
+}
+
+.logo b{
+  position:absolute;
+  right:3px;
+  top:0;
+  font-size:26px;
+  font-weight:400;
+  color:#df7690;
+}
+
+nav{
+  display:flex;
+  align-items:center;
