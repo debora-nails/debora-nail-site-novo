@@ -1648,3 +1648,37 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
     order: 3;
   }
 }
+
+
+/* ORDEM DO PAINEL NO CELULAR:
+   fotos -> mensagem de Natal -> título -> botão Natal & Ano Novo.
+   Somente reorganização visual; HTML e funcionalidades preservados. */
+@media (max-width: 650px) {
+  .hero-festive-copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-festive-copy > p {
+    order: 1;
+    margin: 8px auto 14px !important;
+  }
+
+  .hero-festive-copy > h2 {
+    order: 2;
+    margin-top: 4px !important;
+  }
+
+  .hero-festive-copy > div:not(.hero-benefits) {
+    order: 3;
+    margin: 8px auto 12px !important;
+  }
+
+  .hero-festive-copy > .hero-button {
+    order: 4;
+  }
+
+  .hero-festive-copy > .hero-benefits {
+    order: 5;
+  }
+}
