@@ -1625,3 +1625,26 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
     margin-bottom: 8px;
   }
 }
+
+
+/* ORDEM DO CONTEÚDO FESTIVO NO CELULAR:
+   frase abaixo das fotos, depois "Festas de Fim de Ano" e por último o botão. */
+@media (max-width: 650px) {
+  .hero-festive-copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-festive-copy > p {
+    order: 1;
+  }
+
+  .hero-festive-copy > h2 {
+    order: 2;
+  }
+
+  .hero-festive-copy > .hero-button,
+  .hero-festive-copy .hero-button {
+    order: 3;
+  }
+}
