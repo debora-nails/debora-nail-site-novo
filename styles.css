@@ -1779,3 +1779,13 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
     transform: translateY(-22px);
   }
 }
+
+
+/* Pequeno deslocamento da frase para a esquerda no celular.
+   Mantém altura, tamanho, cor e largura já ajustados. */
+@media (max-width: 650px) {
+  .hero-festive-copy > p {
+    position: relative;
+    left: -10px;
+  }
+}
