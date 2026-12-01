@@ -1511,19 +1511,30 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
   }
 
   .hero-collage img:nth-child(1) {
+    left: 21%;
+    right: auto;
+    top: 20%;
+    bottom: auto;
     width: 18%;
-    height: 50%;
+    height: 60%;
   }
 
   .hero-collage img:nth-child(2) {
-    left: 35%;
+    left: 41%;
+    right: auto;
+    top: 20%;
+    bottom: auto;
     width: 18%;
-    height: 50%;
+    height: 60%;
   }
 
   .hero-collage img:nth-child(3) {
+    left: 61%;
+    right: auto;
+    top: 20%;
+    bottom: auto;
     width: 18%;
-    height: 50%;
+    height: 60%;
   }
 
   .hero-festive-copy h2 {
