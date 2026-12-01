@@ -1,96 +1,161 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Allura&display=swap');
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Débora Nail — Clube VIP</title>
+  <meta name="description" content="Débora Aparecida Nail Design — Clube VIP, Natal e Ano Novo.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
-:root{
-  --pink:#d63f69;
-  --pink2:#ef7190;
-  --rose:#fff0f2;
-  --cream:#fffaf7;
-  --ink:#2c2022;
-  --muted:#75666a;
-  --line:#ecd9dc;
-}
+<header class="site-header">
+  <a class="logo" href="#inicio">
+    <span>Débora Nail</span>
+    <small>CLUBE VIP</small>
+    <b>♧</b>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+  <nav id="nav">
+    <a class="active" href="#inicio">INÍCIO</a>
+    <a href="#sobre">SOBRE</a>
+    <a href="#servicos">SERVIÇOS</a>
+    <a href="#vantagens">VANTAGENS</a>
+    <a href="#galeria">GALERIA</a>
+    <a href="#contato">CONTATO</a>
+    <button class="vip-button" id="loginBtn">♙ &nbsp; ÁREA VIP</button>
+  </nav>
+</header>
 
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+<main>
 
-html{
-  scroll-behavior:smooth;
-}
+<section class="hero" id="inicio">
+  <div class="hero-copy">
+    <div class="welcome">✦ BOAS FESTAS ✦</div>
+    <h1>Débora Aparecida</h1>
+    <div class="script">Nail Design <span>♧</span></div>
+    <p>Que o espírito do Natal renove em nós a fé, a esperança e o amor.</p>
+  </div>
 
-body{
-  font-family:"DM Sans",sans-serif;
-  color:var(--ink);
-  background:var(--cream);
-  line-height:1.5;
-}
+  <div class="hero-collage" aria-label="Fotos da Débora">
+    <img src="imagens/debora-spa.jpeg" alt="Débora no espaço de atendimento">
+    <img src="imagens/debora-studio.jpeg" alt="Débora no studio">
+    <img src="imagens/debora-atendimento.jpeg" alt="Débora durante um atendimento">
+  </div>
 
-a{
-  text-decoration:none;
-  color:inherit;
-}
+  <div class="hero-copy hero-festive-copy">
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,58px);font-style:italic;color:#781b2d;line-height:1.05">Festas de Fim de Ano</h2>
+    <div style="display:inline-block;margin:10px auto 14px;padding:8px 30px;border-radius:28px;background:linear-gradient(100deg,#74182b,#a82b40,#74182b);border:2px solid #c69b50;color:#fff8ed;font:600 clamp(17px,2vw,24px) 'Playfair Display',serif">Natal &amp; Ano Novo</div>
+    <p>Que o Natal seja repleto de paz, amor e união, e que o Ano Novo traga saúde, conquistas, realizações e muitas unhas lindas! ✨</p>
+    <button class="hero-button" onclick="openBooking()">♕ &nbsp; ENTRAR NA ÁREA VIP &nbsp; →</button>
+    <div class="hero-benefits">
+      <div><strong>♢</strong><span>Benefícios<br>exclusivos</span></div>
+      <div><strong>▦</strong><span>Agendamento<br>prático</span></div>
+      <div><strong>♡</strong><span>Atendimento<br>especial</span></div>
+    </div>
+  </div>
+</section>
 
-button,
-input,
-select{
-  font:inherit;
-}
+<section class="vip-dashboard" id="vip">
+  <div class="vip-welcome">
+    <h2 id="vipWelcomeTitle">Olá, Cliente VIP! 💝</h2>
+    <p>Aqui você tem acesso a um mundo<br>de vantagens feitas especialmente<br>para você.</p>
+    <button class="outline-button" id="dataBtn">♙ &nbsp; MEUS DADOS</button>
+  </div>
+  <div class="vip-stat"><span>SEU NÍVEL</span><i>♕</i><strong>DIAMANTE</strong><button style="display:none;">VER BENEFÍCIOS</button></div>
+  <div class="vip-stat"><span>PONTOS ACUMULADOS</span><i>☆</i><strong>0 pts</strong><button style="display:none;">VER HISTÓRICO</button></div>
+  <div class="vip-stat"><span>PROMOÇÕES</span><i>♢</i><strong>0</strong><button style="display:none;">VER PROMOÇÕES</button></div>
+  <div class="loyalty-card">
+    <span class="loyalty-heart">♡</span>
+    <h3>MEU CARTÃO<br>FIDELIDADE</h3>
+    <div class="loyalty-points">
+      <span class="loyalty-point"></span><span class="loyalty-point"></span><span class="loyalty-point"></span><span class="loyalty-point"></span><span class="loyalty-point"></span>
+      <span class="loyalty-point"></span><span class="loyalty-point"></span><span class="loyalty-point"></span><span class="loyalty-point"></span><span class="loyalty-point"></span>
+    </div>
+    <p>🎁 A cada 10 atendimentos você ganha 60% de desconto em qualquer procedimento!</p>
+  </div>
+</section>
 
-button{
-  cursor:pointer;
-}
+<section class="shortcuts">
+  <article onclick="openBooking()"><div class="shortcut-icon">▦</div><h3>AGENDAR<br>ATENDIMENTO</h3><p>Escolha o melhor<br>horário para você.</p></article>
+  <article><div class="shortcut-icon">♡</div><h3>MEUS<br>ATENDIMENTOS</h3><p>Veja seu histórico<br>de atendimentos.</p></article>
+  <article><div class="shortcut-icon">♢</div><h3>VANTAGENS<br>EXCLUSIVAS</h3><p>Descontos e benefícios<br>só para VIPs.</p></article>
+  <article><div class="shortcut-icon">♧</div><h3>AVISOS E<br>NOVIDADES</h3><p>Fique por dentro de tudo<br>em primeira mão.</p></article>
+</section>
 
+<section class="vip-benefits" id="vantagens">
+  <div class="benefits-copy"><h2>Ser VIP é ter<br>cuidados e privilégios</h2><p>Aqui você se sente única e especial!</p><button onclick="document.querySelector('#vip').scrollIntoView({behavior:'smooth'})">VER TODOS OS BENEFÍCIOS &nbsp; ♢</button></div>
+  <div class="benefit-item"><i>♢</i><span>Descontos<br>Especiais</span></div>
+  <div class="benefit-item"><i>▦</i><span>Prioridade no<br>Agendamento</span></div>
+  <div class="benefit-item"><i>♙</i><span>Atendimento<br>Personalizado</span></div>
+</section>
 
-/* =========================
-   CABEÇALHO
-========================= */
+<section class="section" id="sobre">
+  <div class="section-title"><small>SOBRE</small><h2>Um pouco da minha história</h2></div>
+  <div class="about-grid">
+    <img src="imagens/debora-studio.jpeg" alt="Débora Nail no studio">
+    <div>
+      <p>Olá! Meu nome é Débora e trabalho na área de manicure e pedicure desde 2019.</p>
+      <p>Comecei atendendo com manicure e pedicure simples, indo até a casa das clientes. Com o tempo, busquei novos conhecimentos, fiz cursos e me especializei em unhas de gel.</p>
+      <p>Hoje tenho meu próprio studio, preparado para receber cada cliente com cuidado, capricho e atenção aos detalhes.</p>
+      <p>Meu objetivo é que cada atendimento seja mais do que um procedimento: seja um momento para você se cuidar, relaxar e sair se sentindo ainda mais linda. 💗</p>
+    </div>
+  </div>
+</section>
 
-.site-header{
-  height:82px;
-  background:#fffaf8;
-  display:flex;
-  align-items:center;
-  padding:0 4vw;
-  gap:30px;
-  border-bottom:1px solid #f0dedf;
-  position:sticky;
-  top:0;
-  z-index:20;
-}
+<section class="section soft" id="servicos">
+  <div class="section-title"><small>SERVIÇOS</small><h2>Escolha seu momento de beleza</h2><p>Veja os procedimentos disponíveis e escolha o que combina com você.</p></div>
+  <div id="servicesGrid" class="services-grid"></div>
+</section>
 
-.logo{
-  position:relative;
-  color:#b86a75;
-  min-width:245px;
-  font-family:"Playfair Display",serif;
-  font-size:39px;
-  line-height:.8;
-}
+<section class="section" id="galeria">
+  <div class="section-title"><small>GALERIA</small><h2>Alguns dos meus trabalhos</h2></div>
+  <div id="galleryGrid" class="gallery-grid"></div>
+</section>
 
-.logo span{
-  display:block;
-}
+<section class="section contact-section" id="contato">
+  <div class="section-title"><small>CONTATO</small><h2>Vamos marcar seu horário?</h2></div>
+  <div class="contact-grid">
+    <div><b>📍 Studio</b><p>Rua Claudionor de Souza, 75 — Oratórios, MG</p><small>Na rua de baixo da antiga creche</small></div>
+    <div><b>🕘 Horário</b><p>07h às 19h</p></div>
+    <div><b>💳 Pagamento</b><p>Pix, dinheiro e cartão.</p><small>No cartão, há o acréscimo da máquina.</small></div>
+  </div>
+  <div class="contact-actions">
+    <a href="https://wa.me/5531972084333" target="_blank" rel="noopener">◉ &nbsp; FALAR NO WHATSAPP</a>
+    <a href="https://www.instagram.com/perfectlynails02" target="_blank" rel="noopener">INSTAGRAM @perfectlynails02</a>
+  </div>
+</section>
 
-.logo small{
-  display:block;
-  font:600 10px "DM Sans",sans-serif;
-  letter-spacing:5px;
-  text-align:center;
-  margin-top:10px;
-  color:#9d6b73;
-}
+</main>
 
-.logo b{
-  position:absolute;
-  right:3px;
-  top:0;
-  font-size:26px;
-  font-weight:400;
-  color:#df7690;
-}
+<footer>
+  <div class="footer-logo">♡ Débora Nail</div>
+  <div>Muito mais que unhas, é sobre autoestima!</div>
+  <a href="https://wa.me/5531972084333" target="_blank" rel="noopener">◉ &nbsp; FALAR NO WHATSAPP</a>
+</footer>
 
-nav{
-  display:flex;
-  align-items:center;
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ÁREA DA DÉBORA: preservada -->
+<section id="areaDebora" class="admin-area" style="display:none;">
+  <div class="admin-container">
+    <div class="admin-header">
+      <div><span class="admin-eyebrow">ÁREA EXCLUSIVA</span><h2>Área da Débora 👑</h2><p>Gerencie seu studio de forma simples e prática.</p></div>
+      <button type="button" onclick="sairAdmin()" class="admin-sair">Sair</button>
+    </div>
+    <div id="adminConteudo">
+      <div class="admin-boas-vindas"><span>♡</span><h3>Bem-vinda, Débora!</h3><p>Escolha uma opção acima para começar.</p></div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js?v=20260909-final"></script>
+</body>
+</html>
