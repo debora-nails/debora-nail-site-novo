@@ -1950,3 +1950,29 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
     font-size: clamp(8px, 2.2vw, 12px) !important;
   }
 }
+
+
+/* CABEÇALHO NATALINO DA ÁREA VIP — imagem já existente na pasta imagens */
+.vip-dashboard > .vip-welcome {
+  background-image: url("imagens/vip-natal-cabecalho.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: top center !important;
+  background-size: 100% auto !important;
+  padding-top: clamp(125px, 18vw, 190px) !important;
+  border-radius: 0 !important;
+}
+
+/* Mantém o texto de boas-vindas abaixo da faixa natalina */
+.vip-dashboard > .vip-welcome h2,
+.vip-dashboard > .vip-welcome p,
+.vip-dashboard > .vip-welcome .outline-button {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 650px) {
+  .vip-dashboard > .vip-welcome {
+    padding: 145px 22px 5px !important;
+    background-size: 100% auto !important;
+  }
+}
