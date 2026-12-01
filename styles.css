@@ -1789,3 +1789,20 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
     left: -10px;
   }
 }
+
+
+/* Correção da direção: desloca a frase para o lado do champanhe
+   conforme indicado pela usuária (lado direito da tela). */
+@media (max-width: 650px) {
+  .hero-festive-copy > p {
+    left: 10px;
+  }
+}
+
+
+/* Ajuste final: frase 15px para o lado do champanhe no celular. */
+@media (max-width: 650px) {
+  .hero-festive-copy > p {
+    left: 15px;
+  }
+}
