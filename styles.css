@@ -1566,7 +1566,7 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
   z-index: 3;
   margin: 0 auto 12px;
   padding-top: 8px;
-  top: calc(28px + 3cm);
+  top: calc(28px + 5cm);
   color: #781b2d;
   font-family: "Playfair Display", serif;
   font-size: clamp(34px, 4.4vw, 54px);
@@ -1579,7 +1579,7 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
 
 @media (max-width: 650px) {
   .hero > .hero-copy:first-child::before {
-    top: calc(22px + 3cm);
+    top: calc(22px + 5cm);
     font-size: clamp(32px, 8vw, 43px);
     margin-bottom: 8px;
   }
