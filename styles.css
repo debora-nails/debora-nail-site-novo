@@ -1,96 +1,119 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Allura&display=swap');
-
-:root{
-  --pink:#d63f69;
-  --pink2:#ef7190;
-  --rose:#fff0f2;
-  --cream:#fffaf7;
-  --ink:#2c2022;
-  --muted:#75666a;
-  --line:#ecd9dc;
+pointer-events:none;
 }
-
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+.hero-copy{
+  width:min(100%,1050px);padding:24px 12px 0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;
 }
-
-html{
-  scroll-behavior:smooth;
+.welcome{
+  color:#9a7540;font:700 12px "DM Sans",sans-serif;
+  letter-spacing:6px;margin:4px 0 7px
 }
-
-body{
-  font-family:"DM Sans",sans-serif;
-  color:var(--ink);
-  background:var(--cream);
-  line-height:1.5;
+.hero h1{
+  color:var(--dn-wine);font:600 clamp(36px,5vw,64px) "Playfair Display",serif;
+  line-height:1.05;letter-spacing:-1.5px
 }
-
-a{
-  text-decoration:none;
-  color:inherit;
+.script{
+  color:var(--dn-wine);font:clamp(43px,6vw,76px) "Allura",cursive;
+  line-height:1;margin:0 0 10px
 }
-
-button,
-input,
-select{
-  font:inherit;
+.script span{color:var(--dn-gold);font-size:.65em}
+.hero-copy>p{
+  max-width:650px;color:#49342b;font:clamp(16px,2vw,21px) "Playfair Display",serif;
+  line-height:1.35;margin:0 auto 20px
 }
-
-button{
-  cursor:pointer;
+.hero-button{
+  border:2px solid var(--dn-gold);border-radius:35px;
+  background:linear-gradient(105deg,#74182b,#a82b40 52%,#74182b);
+  color:#fff9ec;padding:14px clamp(25px,4vw,48px);font-size:clamp(14px,1.6vw,18px);
+  font-weight:700;letter-spacing:.5px;
+  box-shadow:0 8px 22px rgba(105,29,43,.25),inset 0 0 0 1px rgba(255,239,199,.3)
 }
-
-
-/* =========================
-   CABEÇALHO
-========================= */
-
-.site-header{
-  height:82px;
-  background:#fffaf8;
-  display:flex;
-  align-items:center;
-  padding:0 4vw;
-  gap:30px;
-  border-bottom:1px solid #f0dedf;
-  position:sticky;
-  top:0;
-  z-index:20;
+.hero-button:hover,.vip-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.hero-benefits{display:flex;justify-content:center;margin:23px auto 0;max-width:640px;width:100%}
+.hero-benefits div{flex:1;min-width:0;padding:0 16px;border-right:1px solid #c8a879}
+.hero-benefits strong{color:var(--dn-wine);font-size:28px;margin-bottom:3px}
+.hero-benefits span{color:#38251f;font:14px/1.15 "Playfair Display",serif}
+.hero-collage{
+  width:min(100%,820px);min-height:clamp(220px,33vw,380px);height:auto;
+  position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;margin:24px auto 20px;padding:0 8px;align-items:stretch
 }
-
-.logo{
-  position:relative;
-  color:#b86a75;
-  min-width:245px;
-  font-family:"Playfair Display",serif;
-  font-size:39px;
-  line-height:.8;
+.hero-collage img{
+  position:relative!important;inset:auto!important;width:100%!important;height:100%!important;
+  min-height:clamp(220px,33vw,380px);object-fit:cover;
+  border:4px solid #d3ad67;outline:2px solid rgba(255,255,255,.85);
+  border-radius:130px 130px 95px 95px!important;
+  box-shadow:0 10px 24px rgba(77,42,25,.16)
 }
+.hero-collage img:nth-child(2){transform:translateY(18px)}
+.hero-collage img:nth-child(3){transform:translateY(0)}
 
-.logo span{
-  display:block;
+/* Demais áreas: paleta coordenada, estrutura e funções preservadas */
+.vip-dashboard,.shortcuts{background:#fff8ed}
+.vip-welcome h2,.section-title h2,.benefits-copy h2{color:var(--dn-wine)}
+.vip-stat{border-color:#ead9b9;box-shadow:0 5px 16px rgba(89,57,25,.07)}
+.vip-stat i,.shortcut-icon{background:linear-gradient(145deg,#f5e3bd,#fff8ed);color:var(--dn-wine);border:1px solid #d8b978}
+.outline-button{border-color:var(--dn-gold);color:var(--dn-wine)}
+.shortcuts article{background:linear-gradient(140deg,#7a2635,#b17b49);border:1px solid #d4b16d}
+.shortcuts article:before{background:linear-gradient(180deg,rgba(40,24,23,.25),rgba(40,24,23,.75))}
+.vip-benefits{background:linear-gradient(115deg,#fff0dc,#f4dfc6);border:1px solid #ead3a9}
+.benefit-item{border-left-color:#d8bd8d}
+.benefit-item i{color:var(--dn-wine);border-color:#d8bd8d;background:#fff9ef}
+.benefits-copy button,.service-body button,.contact-actions a,.modal-primary{
+  background:linear-gradient(110deg,#74182b,#a82b40);border:1px solid var(--dn-gold);color:#fff9ed
 }
+.section.soft,.contact-section{background:#fff3e7}
+.section-title small,.service-body small{color:#956d34}
+.service-card,.contact-grid>div{border-color:#ead9b9;box-shadow:0 7px 22px rgba(89,57,25,.06)}
+.service-body strong{color:var(--dn-wine)}
+footer{background:linear-gradient(100deg,#6f1b2c,#a52c40 55%,#6f1b2c);border-top:3px solid var(--dn-gold)}
+.footer a{background:#fff5e4;color:var(--dn-wine);border:1px solid var(--dn-gold)}
+.modal-box{background:#fffaf2;border:1px solid #e5cfaa}
+.modal-box input,.modal-box select{border-color:#dfc99f}
 
-.logo small{
-  display:block;
-  font:600 10px "DM Sans",sans-serif;
-  letter-spacing:5px;
-  text-align:center;
-  margin-top:10px;
-  color:#9d6b73;
+@media(max-width:950px){
+  .site-header{gap:12px;padding:0 3vw}
+  .logo{min-width:175px;font-size:29px}
+  .site-header nav{gap:10px;font-size:9px}
+  .vip-button{padding:10px 13px}
+  .hero{padding-top:30px}
+  .hero-collage{min-height:clamp(210px,42vw,330px)}
+  .hero-collage img{min-height:clamp(210px,42vw,330px)}
 }
-
-.logo b{
-  position:absolute;
-  right:3px;
-  top:0;
-  font-size:26px;
-  font-weight:400;
-  color:#df7690;
+@media(max-width:650px){
+  .site-header{height:70px;padding:0 17px}
+  .logo{font-size:27px;min-width:170px}
+  .menu-btn{display:block;margin-left:auto;color:var(--dn-wine)}
+  .site-header nav{
+    display:none;position:absolute;top:70px;left:0;right:0;
+    background:#fff9ef;padding:14px 22px;flex-direction:column;
+    align-items:stretch;gap:4px;box-shadow:0 10px 18px rgba(60,35,20,.12)
+  }
+  .site-header nav.open{display:flex}
+  .site-header nav a{padding:10px;border-bottom:1px solid #f0e2cb}
+  .site-header nav .vip-button{margin-top:8px}
+  .hero{padding:24px 13px 34px}
+  .hero::after{left:-20px;top:46%;font-size:68px}
+  .hero-copy{padding:15px 5px 0}
+  .welcome{font-size:10px;letter-spacing:4px}
+  .hero h1{font-size:clamp(37px,10vw,53px)}
+  .script{font-size:clamp(45px,12vw,62px)}
+  .hero-copy>p{font-size:16px;margin-bottom:17px}
+  .hero-button{width:min(100%,370px);padding:13px 14px;font-size:14px}
+  .hero-collage{gap:7px;min-height:0;margin:22px auto 18px;padding:0 2px}
+  .hero-collage img{min-height:0;height:clamp(175px,57vw,245px)!important;border-width:3px;border-radius:85px 85px 60px 60px!important}
+  .hero-collage img:nth-child(2){transform:translateY(12px)}
+  .hero-benefits{margin-top:19px;gap:0}
+  .hero-benefits div{padding:0 7px;min-width:0}
+  .hero-benefits strong{font-size:23px}
+  .hero-benefits span{font-size:11px}
+  .vip-dashboard,.shortcuts,.vip-benefits,.services-grid,.contact-grid{grid-template-columns:1fr}
+  .vip-welcome{grid-column:auto}
+  .benefit-item{border-left:0;border-top:1px solid #d8bd8d}
+  .about-grid{grid-template-columns:1fr;gap:25px}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid img{height:220px}
+  .contact-actions,footer{flex-direction:column}
+  .section{padding:55px 20px}
 }
-
-nav{
-  display:flex;
-  align-items:center;
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-button,.vip-button{transition:none}}
