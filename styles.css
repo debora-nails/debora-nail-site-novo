@@ -2017,3 +2017,150 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
     line-height: 1.45;
   }
 }
+
+
+/* Ajuste de proporção: cartão mais compacto e integrado aos quadros VIP. */
+.loyalty-card {
+  padding: 18px 18px 17px !important;
+  border: 1px solid #ead8d8 !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg, #fffdfb 0%, #fff7f3 100%) !important;
+  box-shadow: 0 4px 14px rgba(93, 57, 57, .045) !important;
+}
+
+.loyalty-card::before,
+.loyalty-card::after {
+  display: none !important;
+}
+
+.loyalty-card .loyalty-heart {
+  margin-bottom: 2px !important;
+  color: #c96b83 !important;
+  font-size: 23px !important;
+}
+
+.loyalty-card h3 {
+  margin: 0 0 12px !important;
+  color: #49342f !important;
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: clamp(19px, 4.3vw, 23px) !important;
+  line-height: 1.15 !important;
+  letter-spacing: .025em !important;
+}
+
+.loyalty-card .loyalty-points {
+  grid-template-columns: repeat(5, 27px) !important;
+  gap: 8px 10px !important;
+  max-width: 175px !important;
+  margin-bottom: 13px !important;
+}
+
+.loyalty-card .loyalty-point {
+  width: 27px !important;
+  height: 27px !important;
+  border: 1.5px solid #cb7188 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+
+.loyalty-card p {
+  max-width: 390px !important;
+  color: #5a4842 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+@media (max-width: 650px) {
+  .loyalty-card {
+    padding: 17px 14px 16px !important;
+    margin-top: 2px;
+  }
+  .loyalty-card .loyalty-points {
+    grid-template-columns: repeat(5, 25px) !important;
+    gap: 7px 9px !important;
+    max-width: 161px !important;
+    margin-bottom: 11px !important;
+  }
+  .loyalty-card .loyalty-point {
+    width: 25px !important;
+    height: 25px !important;
+  }
+  .loyalty-card p {
+    font-size: 12px !important;
+  }
+}
+
+
+/* Cartão fidelidade com a arte realista escolhida.
+   A arte fornece o fundo; os 10 pontos HTML continuam por cima
+   para preservar a marcação automática já existente no site. */
+.loyalty-card {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  aspect-ratio: 1.203 / 1;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: url("imagens/cartao-fidelidade-realista.png") center / 100% 100% no-repeat !important;
+  box-shadow: none !important;
+  text-align: initial !important;
+}
+
+.loyalty-card::before,
+.loyalty-card::after,
+.loyalty-card .loyalty-heart,
+.loyalty-card h3,
+.loyalty-card p {
+  display: none !important;
+}
+
+.loyalty-card .loyalty-points {
+  position: absolute !important;
+  left: 9% !important;
+  top: 39.2% !important;
+  width: 65% !important;
+  height: 33% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  align-items: center !important;
+  justify-items: center !important;
+  box-sizing: border-box !important;
+}
+
+.loyalty-card .loyalty-point {
+  display: block !important;
+  width: 88% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border: 1px solid rgba(145, 87, 26, .16) !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 650px) {
+  .loyalty-card {
+    width: 100% !important;
+    aspect-ratio: 1.203 / 1 !important;
+  }
+  .loyalty-card .loyalty-points {
+    left: 9% !important;
+    top: 39.2% !important;
+    width: 65% !important;
+    height: 33% !important;
+  }
+}
