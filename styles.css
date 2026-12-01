@@ -1,112 +1,96 @@
-color: #8b2033;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Allura&display=swap');
+
+:root{
+  --pink:#d63f69;
+  --pink2:#ef7190;
+  --rose:#fff0f2;
+  --cream:#fffaf7;
+  --ink:#2c2022;
+  --muted:#75666a;
+  --line:#ecd9dc;
 }
 
-.hero-copy > p {
-  color: #49352c;
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
-.hero-benefits div {
-  border-color: rgba(145, 100, 58, .42);
+html{
+  scroll-behavior:smooth;
 }
 
-.hero-benefits strong {
-  color: #8b2033;
+body{
+  font-family:"DM Sans",sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.5;
 }
 
-.hero-benefits span {
-  color: #49352c;
+a{
+  text-decoration:none;
+  color:inherit;
 }
 
-/* Fotos existentes: somente acabamento; sem alterar proporções */
-.hero-collage img {
-  border: 3px solid #d0a85c;
-  box-shadow: 0 8px 22px rgba(77, 42, 28, .2);
+button,
+input,
+select{
+  font:inherit;
 }
 
-/* Área VIP, fidelidade, serviços e seções: somente cores */
-.vip-dashboard {
-  background: linear-gradient(135deg, #fff9f1 0%, #f7eadb 50%, #fff9f1 100%);
-  border-top-color: #e6cfad;
-  border-bottom-color: #e6cfad;
+button{
+  cursor:pointer;
 }
 
-.vip-stat,
-.loyalty-card,
-.service-card,
-.contact-grid > div {
-  border-color: #e3cda9;
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.site-header{
+  height:82px;
+  background:#fffaf8;
+  display:flex;
+  align-items:center;
+  padding:0 4vw;
+  gap:30px;
+  border-bottom:1px solid #f0dedf;
+  position:sticky;
+  top:0;
+  z-index:20;
 }
 
-.vip-stat > span,
-.vip-stat button {
-  color: #8b6340;
+.logo{
+  position:relative;
+  color:#b86a75;
+  min-width:245px;
+  font-family:"Playfair Display",serif;
+  font-size:39px;
+  line-height:.8;
 }
 
-.vip-stat > i {
-  color: #7d1f31;
-  background: #f5e4cc;
-  border-color: #d9bc89;
+.logo span{
+  display:block;
 }
 
-.vip-stat > strong,
-.vip-welcome h2 {
-  color: #713444;
+.logo small{
+  display:block;
+  font:600 10px "DM Sans",sans-serif;
+  letter-spacing:5px;
+  text-align:center;
+  margin-top:10px;
+  color:#9d6b73;
 }
 
-.loyalty-card h3,
-.loyalty-card p {
-  color: #754034;
+.logo b{
+  position:absolute;
+  right:3px;
+  top:0;
+  font-size:26px;
+  font-weight:400;
+  color:#df7690;
 }
 
-.loyalty-point {
-  border-color: #bd9560;
-}
-
-.section.soft,
-.contact-section {
-  background: #fbf1e7;
-}
-
-.section-title small,
-.service-body small,
-.service-body strong,
-.service-content .service-bottom strong {
-  color: #8b2033;
-}
-
-.service-body button,
-.service-bottom .primary.small,
-.service-content .service-bottom .primary.small,
-.contact-actions a,
-.benefits-copy button {
-  background: #8b2033;
-}
-
-.outline-button {
-  color: #8b2033;
-  border-color: #c69a50;
-}
-
-.vip-benefits {
-  background: #f6e8d8;
-}
-
-.benefit-item {
-  border-color: #dfc7a5;
-}
-
-.benefit-item i {
-  color: #8b2033;
-  background: #fff8ef;
-  border-color: #e3cda9;
-}
-
-footer {
-  background: linear-gradient(100deg, #234a36, #173626);
-}
-
-footer a {
-  background: #8b2033;
-}
-
-/* O bloco não define largura, altura, grid, padding ou posicionamento. */
+nav{
+  display:flex;
+  align-items:center;
