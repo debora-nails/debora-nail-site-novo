@@ -1752,3 +1752,22 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
     transform: translateY(-14px);
   }
 }
+
+
+/* MENSAGEM DE NATAL — celular
+   Quatro linhas aproximadas, tom mais escuro e largura contida
+   na área clara central, longe da árvore e do champanhe. */
+@media (max-width: 650px) {
+  .hero-festive-copy > p {
+    width: 260px !important;
+    max-width: 260px !important;
+    color: #38231d !important;
+    font-size: 12px !important;
+    line-height: 1.28 !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
