@@ -1486,3 +1486,55 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
     background-size: 100% 100%;
   }
 }
+
+
+/* =========================================================
+   AJUSTE SUAVE — SOMENTE PAINEL PRINCIPAL NO CELULAR
+   Reduz um pouco as fotos e as letras do painel.
+   Não altera outras seções, imagens ou funcionalidades.
+   ========================================================= */
+@media (max-width: 650px) {
+  .hero h1 {
+    font-size: clamp(31px, 8vw, 43px);
+  }
+
+  .hero .script {
+    font-size: clamp(40px, 10.5vw, 53px);
+  }
+
+  .hero-copy > p {
+    font-size: 14px;
+  }
+
+  .hero-collage {
+    height: clamp(170px, 51vw, 225px);
+  }
+
+  .hero-collage img:nth-child(1) {
+    width: 30%;
+    height: 88%;
+  }
+
+  .hero-collage img:nth-child(2) {
+    left: 35%;
+    width: 30%;
+    height: 88%;
+  }
+
+  .hero-collage img:nth-child(3) {
+    width: 30%;
+    height: 88%;
+  }
+
+  .hero-festive-copy h2 {
+    font-size: clamp(26px, 7vw, 35px) !important;
+  }
+
+  .hero-festive-copy > p {
+    font-size: 14px;
+  }
+
+  .hero-festive-copy .hero-button {
+    font-size: 13px;
+  }
+}
