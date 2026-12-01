@@ -1396,3 +1396,38 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
     right: -15%;
   }
 }
+
+
+/* AJUSTE FINAL — LATERAIS DA DECORAÇÃO NO CELULAR
+   Mantém o festão/laço do topo exatamente como está.
+   Coloca árvore e champanhe atrás das fotos, sem cobrir os rostos.
+*/
+@media (max-width: 650px) {
+  .hero-collage {
+    overflow: visible;
+  }
+
+  .hero-collage img {
+    z-index: 2;
+  }
+
+  .hero-collage::before,
+  .hero-collage::after {
+    z-index: 1;
+    top: 38%;
+    bottom: -2%;
+    width: 22%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    filter: drop-shadow(0 3px 5px rgba(53,32,20,.15));
+  }
+
+  .hero-collage::before {
+    left: -3%;
+  }
+
+  .hero-collage::after {
+    right: -3%;
+  }
+}
