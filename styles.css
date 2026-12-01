@@ -1495,46 +1495,46 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
    ========================================================= */
 @media (max-width: 650px) {
   .hero h1 {
-    font-size: clamp(28px, 7.2vw, 39px);
+    font-size: clamp(31px, 8vw, 43px);
   }
 
   .hero .script {
-    font-size: clamp(36px, 9.5vw, 48px);
+    font-size: clamp(40px, 10.5vw, 53px);
   }
 
   .hero-copy > p {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .hero-collage {
-    height: clamp(155px, 46vw, 205px);
+    height: clamp(170px, 51vw, 225px);
   }
 
   .hero-collage img:nth-child(1) {
-    width: 28%;
-    height: 84%;
+    width: 18%;
+    height: 50%;
   }
 
   .hero-collage img:nth-child(2) {
-    left: 36%;
-    width: 28%;
-    height: 84%;
+    left: 35%;
+    width: 18%;
+    height: 50%;
   }
 
   .hero-collage img:nth-child(3) {
-    width: 28%;
-    height: 84%;
+    width: 18%;
+    height: 50%;
   }
 
   .hero-festive-copy h2 {
-    font-size: clamp(23px, 6.2vw, 31px) !important;
+    font-size: clamp(26px, 7vw, 35px) !important;
   }
 
   .hero-festive-copy > p {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .hero-festive-copy .hero-button {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
