@@ -1549,3 +1549,36 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
     font-size: 13px;
   }
 }
+
+
+/* AJUSTE DO TÍTULO DO PAINEL — somente aparência */
+.hero > .hero-copy:first-child .welcome,
+.hero > .hero-copy:first-child h1,
+.hero > .hero-copy:first-child .script {
+  display: none !important;
+}
+
+.hero > .hero-copy:first-child::before {
+  content: "BOAS FESTAS\A DÉBORA NAIL";
+  display: block;
+  white-space: pre-line;
+  position: relative;
+  z-index: 3;
+  margin: 0 auto 12px;
+  padding-top: 8px;
+  color: #781b2d;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(25px, 3.2vw, 43px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 1px;
+  text-align: center;
+  text-shadow: 0 1px 0 #fff8ec;
+}
+
+@media (max-width: 650px) {
+  .hero > .hero-copy:first-child::before {
+    font-size: clamp(24px, 7vw, 34px);
+    margin-bottom: 8px;
+  }
+}
