@@ -1140,25 +1140,21 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
   transform:none;
 }
 .hero-collage::before{
-  content:"🎄";
+  content:"🌲";
   position:absolute;
-  z-index:5;
+  z-index:3;
   left:-8%;
   bottom:0;
   font-size:clamp(34px,4.2vw,58px);
-  line-height:1;
-  pointer-events:none;
   filter:drop-shadow(0 4px 4px rgba(0,0,0,.16));
 }
 .hero-collage::after{
   content:"🥂";
   position:absolute;
-  z-index:5;
+  z-index:3;
   right:-5%;
   bottom:1%;
   font-size:clamp(30px,3.7vw,48px);
-  line-height:1;
-  pointer-events:none;
   filter:drop-shadow(0 4px 4px rgba(0,0,0,.12));
 }
 
@@ -1257,8 +1253,8 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
   .hero-collage img:nth-child(1){left:0;top:0;width:31%;height:91%;border-radius:42% 42% 9px 9px}
   .hero-collage img:nth-child(2){left:34.5%;top:8%;bottom:auto;width:31%;height:91%;border-radius:42% 42% 9px 9px}
   .hero-collage img:nth-child(3){right:0;top:0;width:31%;height:91%;border-radius:42% 42% 9px 9px}
-  .hero-collage::before{left:-3px;bottom:-8px;font-size:27px;z-index:5}
-  .hero-collage::after{right:-2px;bottom:-7px;font-size:25px;z-index:5}
+  .hero-collage::before{left:-3px;bottom:-8px;font-size:27px}
+  .hero-collage::after{right:-2px;bottom:-7px;font-size:25px}
   .hero-festive-copy{padding:12px 3px 4px}
   .hero-festive-copy::before{font-size:34px;margin-bottom:5px}
   .hero-festive-copy h2{font-size:clamp(29px,8vw,39px)!important}
@@ -1302,3 +1298,66 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
   .vip-dashboard,.shortcuts,.vip-benefits{gap:8px}
   .gallery-grid img{height:150px}
 }
+
+/* =========================================================
+   DÉBORA NAIL — DECORAÇÃO NATALINA FOTOGRÁFICA
+   Sobrescreve apenas os enfeites em emoji do HERO.
+   Não altera layout, medidas, fotos, textos ou funcionalidades.
+   Coloque os 3 PNGs na pasta /imagens do projeto.
+   ========================================================= */
+.hero::before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:0;left:0;right:0;
+  height:clamp(110px,18vw,190px);
+  background-image:url("imagens/festao_laco_fogos.png");
+  background-repeat:no-repeat;
+  background-position:top center;
+  background-size:100% 100%;
+  filter:none;
+  opacity:1;
+  pointer-events:none;
+}
+.hero::after{content:none;}
+.hero-collage::before,
+.hero-collage::after{
+  content:"";
+  position:absolute;
+  z-index:4;
+  display:block;
+  top:8%;
+  bottom:-3%;
+  width:29%;
+  background-repeat:no-repeat;
+  background-position:center bottom;
+  background-size:contain;
+  pointer-events:none;
+  filter:drop-shadow(0 5px 9px rgba(53,32,20,.18));
+}
+.hero-collage::before{
+  left:-13%;
+  background-image:url("imagens/arvore_presentes_trenzinho.png");
+}
+.hero-collage::after{
+  right:-13%;
+  background-image:url("imagens/champanhe_presentes.png");
+}
+.hero-festive-copy::before{content:none!important;display:none!important;}
+@media(max-width:650px){
+  .hero::before{
+    height:64px;
+    background-size:auto 100%;
+    background-position:top center;
+  }
+  .hero-collage::before,
+  .hero-collage::after{
+    top:10%;
+    bottom:-5%;
+    width:24%;
+    background-size:100% 100%;
+  }
+  .hero-collage::before{left:-5%;}
+  .hero-collage::after{right:-5%;}
+}
+
