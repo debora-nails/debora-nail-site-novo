@@ -1584,3 +1584,9 @@ nav a.active,nav a:hover{color:#8b2034;border-color:#b88a42}
     margin-bottom: 8px;
   }
 }
+
+/* REMOVE SOMENTE A FRASE SUPERIOR DO TEXTO NATALINO
+   Mantém a frase seguinte ("Que o Natal seja repleto de paz, amor..."). */
+.hero-festive-copy > p:first-of-type {
+  display: none !important;
+}
