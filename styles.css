@@ -1,166 +1,104 @@
-/* =========================================================
-   DÉBORA NAIL — PAINEL NATAL & ANO NOVO
-   BLOCO COMPLEMENTAR: adicionar AO FINAL do styles.css atual.
-   Não substitui o CSS existente.
-   Não altera grids, dimensões, posições, fotos ou funcionalidades.
-   ========================================================= */
-
-:root {
-  --dn-holiday-wine: #741b2b;
-  --dn-holiday-red: #9b2034;
-  --dn-holiday-gold: #c69a45;
-  --dn-holiday-cream: #fff2df;
-  --dn-holiday-green: #234a36;
-}
-
-/* Painel inicial: conserva a estrutura original e troca apenas a aparência */
-.hero {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 50% 48%, rgba(255,255,255,.72), transparent 58%),
-    radial-gradient(circle at 5% 12%, rgba(255,210,112,.34), transparent 18%),
-    radial-gradient(circle at 96% 78%, rgba(255,198,88,.26), transparent 22%),
-    linear-gradient(120deg, #fff0dc 0%, #f8e3c9 48%, #fff4e5 100%);
-  color: #321d1b;
-}
-
-/* Brilhos decorativos discretos, sem bloquear cliques */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: .62;
-  background-image:
-    radial-gradient(circle, #fff9dc 0 1.5px, transparent 2.5px),
-    radial-gradient(circle, #d6ad5b 0 1px, transparent 2px),
-    radial-gradient(circle, rgba(255,255,255,.9) 0 2px, transparent 3px);
-  background-size: 73px 81px, 111px 97px, 137px 129px;
-  background-position: 4px 8px, 29px 37px, 61px 19px;
-}
-
-.hero-copy,
-.hero-collage {
-  position: relative;
-  z-index: 1;
-}
-
-.hero-copy {
-  color: #38221e;
-}
-
-.hero .welcome {
-  color: var(--dn-holiday-gold);
-}
-
-.hero h1 {
-  color: var(--dn-holiday-wine);
-}
-
-.hero .script,
-.hero .script span {
-  color: var(--dn-holiday-red);
+color: #8b2033;
 }
 
 .hero-copy > p {
-  color: #4b332c;
-}
-
-.hero .hero-button {
-  background: linear-gradient(105deg, #741b2b, #a51f37 55%, #741b2b);
-  color: #fff9e9;
-  border: 2px solid #d5ad59;
-  box-shadow: 0 7px 20px rgba(100, 25, 37, .24), inset 0 0 0 1px rgba(255,235,177,.3);
-}
-
-.hero .hero-button:hover {
-  background: linear-gradient(105deg, #8a2033, #b52a40 55%, #8a2033);
+  color: #49352c;
 }
 
 .hero-benefits div {
-  border-color: rgba(128, 83, 48, .38);
+  border-color: rgba(145, 100, 58, .42);
 }
 
 .hero-benefits strong {
-  color: var(--dn-holiday-wine);
+  color: #8b2033;
 }
 
 .hero-benefits span {
-  color: #463027;
+  color: #49352c;
 }
 
-/* Moldura dourada nas fotos já existentes: não muda tamanho nem recorte */
+/* Fotos existentes: somente acabamento; sem alterar proporções */
 .hero-collage img {
-  border: 3px solid #d3ad63;
-  box-shadow: 0 8px 24px rgba(76, 39, 24, .18);
+  border: 3px solid #d0a85c;
+  box-shadow: 0 8px 22px rgba(77, 42, 28, .2);
 }
 
-/* Cabeçalho: mesma estrutura, somente cores */
-.site-header {
-  background: #fff9ef;
-  border-bottom-color: #e7d3b4;
-}
-
-.logo {
-  color: var(--dn-holiday-wine);
-}
-
-.logo small {
-  color: #92703b;
-}
-
-.logo b {
-  color: var(--dn-holiday-red);
-}
-
-.site-header nav a.active,
-.site-header nav a:hover {
-  color: var(--dn-holiday-wine);
-  border-color: var(--dn-holiday-gold);
-}
-
-.site-header .vip-button {
-  background: linear-gradient(105deg, #741b2b, #a51f37);
-  box-shadow: 0 6px 16px rgba(100, 25, 37, .18);
-}
-
-/* Mantém os demais componentes e suas medidas; apenas harmoniza a paleta */
-.vip-dashboard,
-.shortcuts,
-.section.soft,
-.contact-section {
-  background-color: #fff8ed;
+/* Área VIP, fidelidade, serviços e seções: somente cores */
+.vip-dashboard {
+  background: linear-gradient(135deg, #fff9f1 0%, #f7eadb 50%, #fff9f1 100%);
+  border-top-color: #e6cfad;
+  border-bottom-color: #e6cfad;
 }
 
 .vip-stat,
 .loyalty-card,
 .service-card,
 .contact-grid > div {
-  border-color: #ead9bd;
+  border-color: #e3cda9;
 }
 
-.vip-stat i,
-.benefit-item i {
-  color: var(--dn-holiday-wine);
+.vip-stat > span,
+.vip-stat button {
+  color: #8b6340;
 }
 
+.vip-stat > i {
+  color: #7d1f31;
+  background: #f5e4cc;
+  border-color: #d9bc89;
+}
+
+.vip-stat > strong,
+.vip-welcome h2 {
+  color: #713444;
+}
+
+.loyalty-card h3,
+.loyalty-card p {
+  color: #754034;
+}
+
+.loyalty-point {
+  border-color: #bd9560;
+}
+
+.section.soft,
+.contact-section {
+  background: #fbf1e7;
+}
+
+.section-title small,
 .service-body small,
 .service-body strong,
-.section-title small {
-  color: var(--dn-holiday-wine);
+.service-content .service-bottom strong {
+  color: #8b2033;
 }
 
 .service-body button,
+.service-bottom .primary.small,
+.service-content .service-bottom .primary.small,
 .contact-actions a,
 .benefits-copy button {
-  background: var(--dn-holiday-wine);
+  background: #8b2033;
 }
 
 .outline-button {
-  color: var(--dn-holiday-wine);
-  border-color: var(--dn-holiday-gold);
+  color: #8b2033;
+  border-color: #c69a50;
+}
+
+.vip-benefits {
+  background: #f6e8d8;
+}
+
+.benefit-item {
+  border-color: #dfc7a5;
+}
+
+.benefit-item i {
+  color: #8b2033;
+  background: #fff8ef;
+  border-color: #e3cda9;
 }
 
 footer {
@@ -168,14 +106,7 @@ footer {
 }
 
 footer a {
-  background: var(--dn-holiday-wine);
+  background: #8b2033;
 }
 
-/* No celular, conserva exatamente os breakpoints e a disposição já existentes */
-@media (max-width: 650px) {
-  .hero {
-    background:
-      radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.75), transparent 60%),
-      linear-gradient(145deg, #fff0dc, #f4dfc7);
-  }
-}
+/* O bloco não define largura, altura, grid, padding ou posicionamento. */
