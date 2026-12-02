@@ -2635,7 +2635,9 @@ window.carregarHorariosAgendamentoAdmin = async function () {
     .eq("data", date)
     .order("horario");
   if (error) {
-    console.warn("Não foi possível ler a tabela de horários; usando os horários padrão.", error);
+    console.error("Não foi possível ler as configurações dos horários:", error);
+    select.innerHTML = `<option value="">Não foi possível carregar os horários</option>`;
+    return;
   }
   const { data: agendados, error: agError } = await client.rpc("horarios_ocupados_publicos", { data_busca: date });
   if (agError) {
@@ -2643,17 +2645,32 @@ window.carregarHorariosAgendamentoAdmin = async function () {
     select.innerHTML = `<option value="">Não foi possível verificar a disponibilidade</option>`;
     return;
   }
-  // Os horários padrão são a base da agenda. Horários extras só entram quando
-  // a Débora os adiciona na tabela "horarios". Se existirem registros para a
-  // data, eles têm prioridade para respeitar bloqueios/restrições.
-  let horariosBase = Array.isArray(horarios) ? horarios : [];
-  if (!horariosBase.length) {
-    const [y,m,d] = date.split("-").map(Number);
-    const diaSemana = new Date(y, m - 1, d).getDay();
-    if (diaSemana >= 1 && diaSemana <= 6) {
-      horariosBase = HORARIOS_PADRAO.map(horario => ({ horario, disponivel: true, restricao: "" }));
-    }
+  // A agenda administrativa usa os horários padrão e, por cima deles,
+  // aplica as configurações salvas para a data. Assim, um único horário
+  // cadastrado (por exemplo, 19:00) não elimina os demais horários padrão.
+  const [y, m, d] = date.split("-").map(Number);
+  const diaSemana = new Date(y, m - 1, d).getDay();
+  const horariosPorHora = new Map();
+
+  if (diaSemana >= 1 && diaSemana <= 6) {
+    HORARIOS_PADRAO.forEach(horario => {
+      horariosPorHora.set(horario, { horario, disponivel: true, restricao: "" });
+    });
   }
+
+  (Array.isArray(horarios) ? horarios : []).forEach(item => {
+    const horario = String(item.horario || "").slice(0, 5);
+    if (!/^\d{2}:\d{2}$/.test(horario)) return;
+    horariosPorHora.set(horario, {
+      ...item,
+      horario,
+      disponivel: item.disponivel === true,
+      restricao: item.restricao || ""
+    });
+  });
+
+  const horariosBase = [...horariosPorHora.values()]
+    .sort((a, b) => horaParaMinutos(a.horario) - horaParaMinutos(b.horario));
 
   window.__adminHorariosAgendamento = horariosBase;
   const ocupados = (agendados || []).filter(a => !["cancelado","realizado","falta"].includes(String(a.status || "").toLowerCase()));
