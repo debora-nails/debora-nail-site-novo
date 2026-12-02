@@ -493,7 +493,7 @@ async function carregarHorariosDisponiveis() {
     return;
   }
 
-  const { data: agendados, error: agError } = await client.rpc("horarios_ocupados_publicos", { data_busca: date });
+  const { data: agendados, error: agError } = await client.rpc("horarios_ocupados_detalhados_publicos", { data_busca: date });
   if (agError) {
     console.error("Erro ao verificar horários ocupados:", agError);
     select.innerHTML = `<option value="">Não foi possível verificar os horários. Tente novamente.</option>`;
@@ -801,7 +801,7 @@ async function confirmarAgendamento() {
   }
 
   // Última verificação usando todos os agendamentos ativos e a duração de cada um.
-  const { data: conflitos, error: conflitoError } = await client.rpc("horarios_ocupados_publicos", { data_busca: date });
+  const { data: conflitos, error: conflitoError } = await client.rpc("horarios_ocupados_detalhados_publicos", { data_busca: date });
   if (conflitoError) {
     console.error(conflitoError);
     alert("Não foi possível confirmar se esse horário continua livre. Tente novamente.");
@@ -2639,7 +2639,7 @@ window.carregarHorariosAgendamentoAdmin = async function () {
     select.innerHTML = `<option value="">Não foi possível carregar os horários</option>`;
     return;
   }
-  const { data: agendados, error: agError } = await client.rpc("horarios_ocupados_publicos", { data_busca: date });
+  const { data: agendados, error: agError } = await client.rpc("horarios_ocupados_detalhados_publicos", { data_busca: date });
   if (agError) {
     console.error(agError);
     select.innerHTML = `<option value="">Não foi possível verificar a disponibilidade</option>`;
